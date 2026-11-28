@@ -5,7 +5,7 @@
 %global         cuda_version 13
 
 Name:           libcusparselt
-Version:        0.9.1.1
+Version:        0.10.0.12
 Release:        1%{?dist}
 Summary:        CUDA Library for Sparse Matrix-Matrix Multiplication
 License:        NVIDIA License
@@ -61,7 +61,7 @@ chmod 755 %{buildroot}%{_libdir}/*.so*
 install -p -m0644 lib/libcusparseLt_static.a %{buildroot}%{_libdir}/
 
 mkdir -p %{buildroot}%{_includedir}/
-install -p -m0644 include/cusparseLt.h %{buildroot}%{_includedir}/
+install -p -m0644 include/cusparseLt.h include/cusparseLt_cusparse_stub.h %{buildroot}%{_includedir}/
 
 %files
 %license LICENSE
@@ -69,12 +69,17 @@ install -p -m0644 include/cusparseLt.h %{buildroot}%{_includedir}/
 
 %files devel
 %{_includedir}/cusparseLt.h
+%{_includedir}/cusparseLt_cusparse_stub.h
 %{_libdir}/libcusparseLt.so
 
 %files static
 %{_libdir}/libcusparseLt_static.a
 
 %changelog
+* Sat Nov 28 2026 Simone Caronni <negativo17@gmail.com> - 0.10.0.12-1
+- Update to 0.10.0.12.
+- Add cuSPARSE stub header.
+
 * Fri Aug 07 2026 Simone Caronni <negativo17@gmail.com> - 0.9.1.1-1
 - Update to 0.9.1.1.
 
